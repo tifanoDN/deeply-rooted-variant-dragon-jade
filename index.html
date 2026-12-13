@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deeply Rooted Variant Dragon Jade | Tifano</title>
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --bg1:#13232b; --bg2:#0d141b; --panel:#15242d; --panel2:#0f1c24; --line:#33515d;
+    --gold:#f4cf83; --text:#ebf3f7; --muted:#9fb5c0; --green:#7fe0ad; --red:#ff7b7b; --blue:#79c9ff;
+  }
+  body{margin:0;font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(ellipse at top,#244345 0%, var(--bg1) 35%, var(--bg2) 90%);color:var(--text)}
+  main{max-width:1220px;margin:auto;padding:24px 18px 42px}
+  nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+  nav strong{margin-right:auto;color:var(--gold);letter-spacing:4px}
+  a{color:inherit;text-decoration:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:10px;border:1px solid #725f3a;background:#101922;color:var(--text);font-weight:700;cursor:pointer}
+  .btn:hover{filter:brightness(1.1)}
+  .btn.gold{background:var(--gold);color:#181b1e;border-color:#b38b38}
+  .btn.paypal{background:#ffc439;color:#003087;border-color:#d7a826}
+  .btn.green{background:#113826;border-color:#2c7f56;color:#d6ffea}
+  .btn.red{background:#3a1717;border-color:#934141;color:#ffe2e2}
+  .btn.blue{background:#173040;border-color:#477ea3;color:#dff5ff}
+  header{text-align:center;padding:34px 0 26px}
+  header small{display:block;letter-spacing:3px;color:var(--gold);margin-bottom:8px}
+  h1{margin:6px 0 10px;font:700 clamp(30px,5vw,58px)/1.05 Georgia,serif;color:var(--gold)}
+  header p{max-width:860px;margin:0 auto;color:#bdd0d9}
+  .grid{display:grid;grid-template-columns:1.2fr .9fr;gap:18px}
+  .panel{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+  .panel h2,.panel h3{margin:0 0 12px}
+  .subtle{color:var(--muted);font-size:14px}
+  .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .controls label,.budget label{display:block;font-size:13px;color:#bad0da;margin-bottom:6px}
+  select,input[type="number"]{width:100%;padding:12px;border-radius:10px;border:1px solid #405f6c;background:#0f1b23;color:white;font:inherit}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .stats-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:14px}
+  .stat{background:#10202a;border:1px solid #294552;border-radius:14px;padding:14px;text-align:center}
+  .stat b{display:block;font-size:28px;color:var(--gold);line-height:1.05;margin-top:4px}
+  .current-box{display:grid;grid-template-columns:.8fr 1.2fr;gap:14px;align-items:center}
+  .jade-visual{min-height:180px;border-radius:16px;border:1px solid #3b5c68;background:radial-gradient(circle at 50% 28%,rgba(146,255,149,.28),transparent 42%),radial-gradient(circle at 50% 65%,rgba(255,209,78,.12),transparent 52%),#10202a;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+  .jade-visual:before{content:"";width:94px;height:114px;background:linear-gradient(180deg,#99ff9f,#4ab467);clip-path:polygon(50% 0%,100% 31%,82% 76%,50% 100%,18% 76%,0% 31%);box-shadow:0 0 26px rgba(130,255,150,.55);display:block}
+  .jade-visual:after{content:"";position:absolute;inset:auto 50% 10px auto;transform:translateX(50%);width:160px;height:36px;background:radial-gradient(ellipse at center,rgba(244,207,131,.4),transparent 72%)}
+  .level-badge{position:absolute;top:12px;left:12px;background:#0d1820;border:1px solid #466371;border-radius:999px;padding:8px 12px;font-weight:800;color:var(--gold)}
+  .status-pill{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border-radius:999px;background:#10202a;border:1px solid #395561;font-size:13px}
+  .success{color:var(--green)} .fail{color:var(--red)} .warn{color:#ffd98d}
+  .budget{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+  .toggle{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .toggle input{accent-color:#7fe0ad;transform:scale(1.15)}
+  .history{max-height:360px;overflow:auto;padding-right:4px}
+  .log{padding:10px 12px;border-bottom:1px solid #223743;font-size:14px}
+  .log:last-child{border-bottom:0}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border:1px solid #314a56;padding:8px 7px;text-align:center}
+  th{background:#1b303a;color:#f2dba1;position:sticky;top:0}
+  .table-wrap{max-height:470px;overflow:auto;border:1px solid #314a56;border-radius:12px}
+  .mini{font-size:12px;color:#9db3be}
+  .tips{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+  .tip{background:#10202a;border:1px solid #28424d;border-radius:16px;padding:16px}
+  .footer-note{margin-top:14px;color:#94adba;font-size:13px}
+  @media (max-width:980px){.grid,.tips,.current-box{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.budget{grid-template-columns:1fr}.controls{grid-template-columns:1fr}}
+  @media (max-width:620px){.stats-grid{grid-template-columns:1fr}.actions .btn{width:100%}}
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a class="btn" href="https://tifanodn.github.io/">← Home</a>
+    <a class="btn" href="https://tifanodn.github.io/dragon-jade-simulator/">Dragon Jade List</a>
+    <strong>TIFANO</strong>
+    <a class="btn" href="https://www.youtube.com/c/ryduzengaming" target="_blank" rel="noopener">YouTube</a>
+    <a class="btn paypal" href="https://www.paypal.com/ncp/payment/U4JBJWY85QZDC" target="_blank" rel="noopener">Support via PayPal</a>
+  </nav>
+
+  <header>
+    <small>DRAGON NEST SEA · ENHANCEMENT SIMULATOR</small>
+    <h1>Deeply Rooted Variant Dragon Jade</h1>
+    <p>Simulate enhancement from +0 to +50 with the published KDN Sept 2025 rates and material costs. This jade has <b>no break</b> mechanics. Risk points are +10, +30, +40 and +50.</p>
+  </header>
+
+  <section class="grid">
+    <div class="panel">
+      <h2>Interactive Simulator</h2>
+      <div class="subtle">Current simulator rule: if enhancement fails, the jade <b>stays at the same level</b> and all required materials for that attempt are consumed.</div>
+      <div class="current-box" style="margin-top:14px;">
+        <div class="jade-visual">
+          <div class="level-badge" id="badgeLevel">+0</div>
+        </div>
+        <div>
+          <div class="controls">
+            <div>
+              <label for="startLevel">Starting level</label>
+              <select id="startLevel"></select>
+            </div>
+            <div>
+              <label for="targetLevel">Target level</label>
+              <select id="targetLevel"></select>
+            </div>
+          </div>
+          <div class="actions">
+            <button class="btn gold" id="applyStart">Apply starting level</button>
+            <button class="btn green" id="enhanceOnce">Enhance once</button>
+            <button class="btn blue" id="autoEnhance">Auto to target</button>
+            <button class="btn red" id="resetAll">Reset</button>
+          </div>
+          <div class="toggle">
+            <label class="status-pill"><input type="checkbox" id="unlimitedToggle" checked> Unlimited materials</label>
+            <span class="status-pill">Break rate: <b class="success">No Break</b></span>
+            <span class="status-pill">Current success: <b id="currentRate">—</b></span>
+          </div>
+          <div class="budget" id="budgetWrap">
+            <div>
+              <label for="budgetGold">Available Gold</label>
+              <input id="budgetGold" type="number" min="0" step="1000" value="5000000">
+            </div>
+            <div>
+              <label for="budgetFrag">Deep-rooted Fragment of Longing</label>
+              <input id="budgetFrag" type="number" min="0" step="1" value="500">
+            </div>
+            <div>
+              <label for="budgetRoot">Twisted Root</label>
+              <input id="budgetRoot" type="number" min="0" step="1" value="100">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat"><span class="mini">Current Level</span><b id="currentLevel">+0</b></div>
+        <div class="stat"><span class="mini">Attempts</span><b id="attempts">0</b></div>
+        <div class="stat"><span class="mini">Failures</span><b id="failures">0</b></div>
+        <div class="stat"><span class="mini">Gold Used</span><b id="goldUsed">0</b></div>
+        <div class="stat"><span class="mini">Fragments Used</span><b id="fragUsed">0</b></div>
+        <div class="stat"><span class="mini">Twisted Root Used</span><b id="rootUsed">0</b></div>
+      </div>
+
+      <div class="panel" style="margin-top:18px;padding:14px 16px;">
+        <h3 style="margin-bottom:8px;">Current Stats</h3>
+        <div class="stats-grid" style="margin-top:0;">
+          <div class="stat"><span class="mini">ATK</span><b id="statAtk">2,437,000</b></div>
+          <div class="stat"><span class="mini">Critical Damage</span><b id="statCrit">167,200</b></div>
+          <div class="stat"><span class="mini">Final Damage</span><b id="statFinal">1,300</b></div>
+          <div class="stat"><span class="mini">Max HP</span><b id="statHp">950,000</b></div>
+          <div class="stat"><span class="mini">Elem%</span><b id="statElem">5%</b></div>
+          <div class="stat"><span class="mini">Target Success Chance</span><b id="nextChance">—</b></div>
+        </div>
+      </div>
+
+      <div class="footer-note">Data source shown by user: <b>BananaCredits — KDN Sept 2025</b>. Internal links open in the same tab. External links open in a new tab.</div>
+    </div>
+
+    <div class="panel">
+      <h2>Enhancement History</h2>
+      <div class="subtle">The history shows one entry per attempt. Auto enhancement stops when the target is reached or when materials run out.</div>
+      <div class="history" id="history" style="margin-top:12px;">
+        <div class="log">Ready. Click <b>Enhance once</b> or <b>Auto to target</b> to begin.</div>
+      </div>
+      <div class="tips">
+        <div class="tip">
+          <h3>Quick Tips</h3>
+          <ul>
+            <li>From <b>+1 to +9</b>, every enhancement is <b>100%</b>.</li>
+            <li><b>+10</b> is the first risky checkpoint at <b>15%</b>.</li>
+            <li><b>+30</b>, <b>+40</b>, and <b>+50</b> are also risk checkpoints with <b>7%</b>, <b>5%</b>, and <b>3%</b>.</li>
+            <li>This jade has <b>No Break</b>, so failed attempts do not destroy the jade.</li>
+          </ul>
+        </div>
+        <div class="tip">
+          <h3>Expected Attempts</h3>
+          <table>
+            <tr><th>Target</th><th>Success Rate</th><th>Average Attempts</th></tr>
+            <tr><td>+10</td><td>15%</td><td>6.67</td></tr>
+            <tr><td>+30</td><td>7%</td><td>14.29</td></tr>
+            <tr><td>+40</td><td>5%</td><td>20.00</td></tr>
+            <tr><td>+50</td><td>3%</td><td>33.33</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-top:18px;">
+    <h2>Enhancement Reference Table</h2>
+    <div class="subtle">Full materials, success rates, and stat progression from +0 to +50.</div>
+    <div class="table-wrap" style="margin-top:12px;">
+      <table id="refTable">
+        <thead>
+          <tr>
+            <th>Level</th>
+            <th>Success Rate</th>
+            <th>Break Rate</th>
+            <th>Gold</th>
+            <th>Fragment of Longing</th>
+            <th>Twisted Root</th>
+            <th>ATK</th>
+            <th>Critical Damage</th>
+            <th>Final Damage</th>
+            <th>Max HP</th>
+            <th>Elem%</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<script>
+const rates = {
+  1:100,2:100,3:100,4:100,5:100,6:100,7:100,8:100,9:100,
+  10:15,
+  11:100,12:100,13:100,14:100,15:100,16:100,17:100,18:100,19:100,
+  20:100,21:100,22:100,23:100,24:100,25:100,26:100,27:100,28:100,29:100,
+  30:7,
+  31:100,32:100,33:100,34:100,35:100,36:100,37:100,38:100,39:100,
+  40:5,
+  41:100,42:100,43:100,44:100,45:100,46:100,47:100,48:100,49:100,
+  50:3
+};
+
+const stats = {
+  0:{atk:2437000, crit:167200, final:1300, hp:950000, elem:5},
+  1:{atk:2534000, crit:172300, final:1300, hp:978500, elem:5},
+  2:{atk:2635000, crit:177500, final:1300, hp:1007900, elem:5},
+  3:{atk:2740000, crit:182900, final:1300, hp:1038200, elem:5},
+  4:{atk:2850000, crit:188400, final:1300, hp:1069400, elem:5},
+  5:{atk:2964000, crit:194100, final:1300, hp:1101500, elem:5},
+  6:{atk:3083000, crit:200000, final:1300, hp:1134600, elem:5},
+  7:{atk:3206000, crit:206000, final:1300, hp:1168700, elem:5},
+  8:{atk:3334000, crit:212200, final:1300, hp:1203800, elem:5},
+  9:{atk:3467000, crit:218600, final:1300, hp:1240000, elem:5},
+  10:{atk:3606000, crit:240500, final:1400, hp:1364000, elem:10},
+  11:{atk:3714000, crit:247800, final:1400, hp:1405000, elem:10},
+  12:{atk:3825000, crit:255300, final:1400, hp:1447200, elem:10},
+  13:{atk:3940000, crit:263000, final:1400, hp:1490700, elem:10},
+  14:{atk:4058000, crit:270900, final:1400, hp:1535500, elem:10},
+  15:{atk:4180000, crit:279100, final:1400, hp:1581600, elem:10},
+  16:{atk:4305000, crit:287500, final:1400, hp:1629100, elem:10},
+  17:{atk:4434000, crit:296200, final:1400, hp:1678000, elem:10},
+  18:{atk:4567000, crit:305100, final:1400, hp:1728400, elem:10},
+  19:{atk:4704000, crit:314300, final:1400, hp:1780300, elem:10},
+  20:{atk:4845000, crit:345800, final:1500, hp:1958400, elem:15},
+  21:{atk:4942000, crit:356200, final:1500, hp:2017200, elem:15},
+  22:{atk:5041000, crit:366900, final:1500, hp:2077800, elem:15},
+  23:{atk:5142000, crit:378000, final:1500, hp:2140200, elem:15},
+  24:{atk:5245000, crit:389400, final:1500, hp:2204500, elem:15},
+  25:{atk:5350000, crit:401100, final:1500, hp:2270700, elem:15},
+  26:{atk:5457000, crit:413200, final:1500, hp:2338900, elem:15},
+  27:{atk:5566000, crit:425600, final:1500, hp:2409100, elem:15},
+  28:{atk:5677000, crit:438400, final:1500, hp:2481400, elem:15},
+  29:{atk:5791000, crit:451600, final:1500, hp:2555900, elem:15},
+  30:{atk:5907000, crit:496800, final:1600, hp:2811500, elem:20},
+  31:{atk:5966000, crit:511800, final:1600, hp:2895900, elem:20},
+  32:{atk:6026000, crit:527200, final:1600, hp:2982800, elem:20},
+  33:{atk:6086000, crit:543100, final:1600, hp:3072300, elem:20},
+  34:{atk:6147000, crit:559400, final:1600, hp:3164500, elem:20},
+  35:{atk:6208000, crit:576200, final:1600, hp:3259500, elem:20},
+  36:{atk:6270000, crit:593500, final:1600, hp:3357300, elem:20},
+  37:{atk:6333000, crit:611400, final:1600, hp:3458100, elem:20},
+  38:{atk:6396000, crit:629800, final:1600, hp:3561900, elem:20},
+  39:{atk:6460000, crit:648700, final:1600, hp:3668800, elem:20},
+  40:{atk:6525000, crit:713600, final:1700, hp:4035700, elem:25},
+  41:{atk:6558000, crit:735100, final:1700, hp:4156800, elem:25},
+  42:{atk:6591000, crit:757200, final:1700, hp:4281600, elem:25},
+  43:{atk:6624000, crit:780000, final:1700, hp:4410100, elem:25},
+  44:{atk:6657000, crit:803400, final:1700, hp:4542500, elem:25},
+  45:{atk:6690000, crit:827600, final:1700, hp:4678000, elem:25},
+  46:{atk:6723000, crit:852500, final:1700, hp:4819200, elem:25},
+  47:{atk:6757000, crit:878100, final:1700, hp:4963800, elem:25},
+  48:{atk:6791000, crit:904500, final:1700, hp:5112800, elem:25},
+  49:{atk:6825000, crit:931700, final:1700, hp:5266200, elem:25},
+  50:{atk:7000000, crit:1024900, final:2000, hp:5792900, elem:30}
+};
+
+function matsFor(level){
+  if(level>=1 && level<=9) return {gold:50000, frag:20, root:4};
+  if(level===10) return {gold:50000, frag:30, root:5};
+  if(level>=11 && level<=19) return {gold:70000, frag:35, root:5};
+  if(level===20) return {gold:70000, frag:40, root:6};
+  if(level>=21 && level<=29) return {gold:100000, frag:45, root:6};
+  if(level===30) return {gold:100000, frag:50, root:7};
+  if(level>=31 && level<=39) return {gold:150000, frag:55, root:7};
+  if(level===40) return {gold:150000, frag:60, root:8};
+  if(level>=41 && level<=49) return {gold:200000, frag:65, root:8};
+  if(level===50) return {gold:200000, frag:70, root:10};
+  return {gold:0, frag:0, root:0};
+}
+
+const els = {
+  startLevel: document.getElementById('startLevel'),
+  targetLevel: document.getElementById('targetLevel'),
+  currentLevel: document.getElementById('currentLevel'),
+  currentRate: document.getElementById('currentRate'),
+  nextChance: document.getElementById('nextChance'),
+  badgeLevel: document.getElementById('badgeLevel'),
+  attempts: document.getElementById('attempts'),
+  failures: document.getElementById('failures'),
+  goldUsed: document.getElementById('goldUsed'),
+  fragUsed: document.getElementById('fragUsed'),
+  rootUsed: document.getElementById('rootUsed'),
+  statAtk: document.getElementById('statAtk'),
+  statCrit: document.getElementById('statCrit'),
+  statFinal: document.getElementById('statFinal'),
+  statHp: document.getElementById('statHp'),
+  statElem: document.getElementById('statElem'),
+  history: document.getElementById('history'),
+  unlimitedToggle: document.getElementById('unlimitedToggle'),
+  budgetGold: document.getElementById('budgetGold'),
+  budgetFrag: document.getElementById('budgetFrag'),
+  budgetRoot: document.getElementById('budgetRoot'),
+  budgetWrap: document.getElementById('budgetWrap')
+};
+
+let state;
+function resetState(){
+  state = {
+    level: 0,
+    attempts: 0,
+    failures: 0,
+    usedGold: 0,
+    usedFrag: 0,
+    usedRoot: 0,
+    history: [],
+    budgetGold: parseInt(els.budgetGold.value || '0', 10),
+    budgetFrag: parseInt(els.budgetFrag.value || '0', 10),
+    budgetRoot: parseInt(els.budgetRoot.value || '0', 10)
+  };
+}
+
+function fmt(n){ return n.toLocaleString('en-US'); }
+
+function setBudgetInputsEnabled(){
+  const disabled = els.unlimitedToggle.checked;
+  els.budgetWrap.style.opacity = disabled ? .45 : 1;
+  [...els.budgetWrap.querySelectorAll('input')].forEach(i=>i.disabled = disabled);
+}
+
+function populateSelects(){
+  for(let i=0;i<=50;i++){
+    const o1=document.createElement('option'); o1.value=i; o1.textContent='+'+i; els.startLevel.appendChild(o1);
+    const o2=document.createElement('option'); o2.value=i; o2.textContent='+'+i; els.targetLevel.appendChild(o2);
+  }
+  els.startLevel.value='0';
+  els.targetLevel.value='10';
+}
+
+function updateStatsDisplay(){
+  const s=stats[state.level];
+  els.currentLevel.textContent='+'+state.level;
+  els.badgeLevel.textContent='+'+state.level;
+  els.attempts.textContent=fmt(state.attempts);
+  els.failures.textContent=fmt(state.failures);
+  els.goldUsed.textContent=fmt(state.usedGold);
+  els.fragUsed.textContent=fmt(state.usedFrag);
+  els.rootUsed.textContent=fmt(state.usedRoot);
+  els.statAtk.textContent=fmt(s.atk);
+  els.statCrit.textContent=fmt(s.crit);
+  els.statFinal.textContent=fmt(s.final);
+  els.statHp.textContent=fmt(s.hp);
+  els.statElem.textContent=s.elem+'%';
+  if(state.level >= 50){
+    els.currentRate.textContent='MAX';
+    els.nextChance.textContent='MAX';
+  } else {
+    const target = state.level + 1;
+    els.currentRate.textContent = rates[target] + '% to +' + target;
+    els.nextChance.textContent = rates[target] + '%';
+  }
+}
+
+function renderHistory(){
+  if(!state.history.length){
+    els.history.innerHTML='<div class="log">Ready. Click <b>Enhance once</b> or <b>Auto to target</b> to begin.</div>';
+    return;
+  }
+  els.history.innerHTML = state.history.slice().reverse().map(item=>{
+    return `<div class="log ${item.success?'success':'fail'}"><b>${item.success?'SUCCESS':'FAIL'}</b> · ${item.from} → ${item.to} · Rate ${item.rate}% · Cost ${fmt(item.cost.gold)} Gold / ${fmt(item.cost.frag)} Fragment / ${fmt(item.cost.root)} Twisted Root ${item.note?`<div class="mini" style="margin-top:4px;">${item.note}</div>`:''}</div>`;
+  }).join('');
+}
+
+function canAfford(cost){
+  if(els.unlimitedToggle.checked) return true;
+  return state.budgetGold >= cost.gold && state.budgetFrag >= cost.frag && state.budgetRoot >= cost.root;
+}
+
+function spend(cost){
+  state.usedGold += cost.gold;
+  state.usedFrag += cost.frag;
+  state.usedRoot += cost.root;
+  if(!els.unlimitedToggle.checked){
+    state.budgetGold -= cost.gold;
+    state.budgetFrag -= cost.frag;
+    state.budgetRoot -= cost.root;
+    els.budgetGold.value = state.budgetGold;
+    els.budgetFrag.value = state.budgetFrag;
+    els.budgetRoot.value = state.budgetRoot;
+  }
+}
+
+function pushMessage(html){
+  const div=document.createElement('div');
+  div.className='log';
+  div.innerHTML=html;
+  els.history.prepend(div);
+  while(els.history.children.length > 120) els.history.removeChild(els.history.lastChild);
+}
+
+function logEntry(entry){
+  state.history.push(entry);
+  renderHistory();
+}
+
+function enhanceOnce(silent=false){
+  if(state.level >= 50){ if(!silent) pushMessage('<span class="warn"><b>MAX LEVEL</b></span> · Your jade is already at +50.'); return false; }
+  const next = state.level + 1;
+  const rate = rates[next];
+  const cost = matsFor(next);
+  if(!canAfford(cost)){
+    if(!silent) pushMessage('<span class="fail"><b>STOPPED</b></span> · Not enough materials for the next attempt.');
+    return false;
+  }
+
+  spend(cost);
+  state.attempts++;
+  const success = Math.random()*100 < rate;
+  const from = '+' + state.level;
+  if(success){ state.level = next; }
+  else { state.failures++; }
+  const to = success ? ('+' + state.level) : ('+' + state.level);
+  logEntry({success, from, to, rate, cost, note: success ? 'Level increased successfully.' : 'No Break jade: level remains the same.'});
+  updateStatsDisplay();
+  return true;
+}
+
+function autoEnhance(){
+  const target = parseInt(els.targetLevel.value, 10);
+  if(target <= state.level){ pushMessage('<span class="warn"><b>NOTICE</b></span> · Target level is already reached or below current level.'); return; }
+  let safety = 0;
+  while(state.level < target && safety < 50000){
+    const ok = enhanceOnce(true);
+    if(!ok) break;
+    safety++;
+  }
+  renderHistory();
+  updateStatsDisplay();
+  if(state.level >= target) pushMessage(`<span class="success"><b>DONE</b></span> · Target +${target} reached after ${fmt(state.attempts)} total attempts.`);
+  else pushMessage('<span class="fail"><b>STOPPED</b></span> · Auto enhancement stopped before reaching the target.');
+}
+
+function applyStart(){
+  resetState();
+  const level = parseInt(els.startLevel.value, 10);
+  state.level = level;
+  updateStatsDisplay();
+  renderHistory();
+  pushMessage(`<span class="warn"><b>START APPLIED</b></span> · Simulator reset to +${level}.`);
+}
+
+function resetAll(){
+  resetState();
+  els.startLevel.value='0';
+  els.targetLevel.value='10';
+  updateStatsDisplay();
+  renderHistory();
+}
+
+function buildTable(){
+  const tbody = document.querySelector('#refTable tbody');
+  let html='';
+  for(let lvl=0; lvl<=50; lvl++){
+    const st = stats[lvl];
+    const m = lvl===0 ? {gold:0, frag:0, root:0} : matsFor(lvl);
+    html += `<tr>
+      <td>+${lvl}</td>
+      <td>${lvl===0?'—':rates[lvl]+'%'}</td>
+      <td>${lvl===0?'—':'No Break'}</td>
+      <td>${lvl===0?'—':fmt(m.gold)}</td>
+      <td>${lvl===0?'—':fmt(m.frag)}</td>
+      <td>${lvl===0?'—':fmt(m.root)}</td>
+      <td>${fmt(st.atk)}</td>
+      <td>${fmt(st.crit)}</td>
+      <td>${fmt(st.final)}</td>
+      <td>${fmt(st.hp)}</td>
+      <td>${st.elem}%</td>
+    </tr>`;
+  }
+  tbody.innerHTML = html;
+}
+
+populateSelects();
+buildTable();
+resetState();
+updateStatsDisplay();
+renderHistory();
+setBudgetInputsEnabled();
+
+document.getElementById('enhanceOnce').addEventListener('click', ()=>enhanceOnce(false));
+document.getElementById('autoEnhance').addEventListener('click', autoEnhance);
+document.getElementById('applyStart').addEventListener('click', applyStart);
+document.getElementById('resetAll').addEventListener('click', resetAll);
+els.unlimitedToggle.addEventListener('change', setBudgetInputsEnabled);
+</script>
+</body>
+</html>
